@@ -1,3 +1,4 @@
+package week1;
 public class Student implements Gradable {
     private String name;
     private int age;

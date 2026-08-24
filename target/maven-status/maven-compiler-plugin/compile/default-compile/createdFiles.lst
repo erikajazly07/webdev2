@@ -1,2 +1,8 @@
-Gradable.class
-Student.class
+com\erika\webdev2\ProductRepository.class
+com\erika\webdev2\Product.class
+com\erika\webdev2\ProductService.class
+week1\Gradable.class
+com\erika\webdev2\ShopProperties.class
+com\erika\webdev2\Webdev2Application.class
+week1\Student.class
+week1\InvalidAgeException.class
