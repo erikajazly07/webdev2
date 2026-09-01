@@ -1,27 +1,35 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Add Book</title>
+    <title>Book Form</title>
     <style>.error { color: red; }</style>
 </head>
 <body>
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
-    <h1>Add New Book</h1>
+    <h1 th:text="${book.id == null} ? 'Add New Book' : 'Edit Book'">Book Form</h1>
 
     <form th:action="@{/books}" th:object="${book}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
         <p>
             <label>Title:</label><br>
             <input type="text" th:field="*{title}" />
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Title Error</span>
         </p>
         <p>
             <label>Author:</label><br>
             <input type="text" th:field="*{author}" />
+            <span class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}">Author Error</span>
         </p>
         <p>
             <label>Price:</label><br>
             <input type="text" th:field="*{price}" />
             <span class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</span>
+        </p>
+        <p>
+            <label>Category:</label><br>
+            <input type="text" th:field="*{category}" />
         </p>
         <p>
             <button type="submit">Save Book</button>

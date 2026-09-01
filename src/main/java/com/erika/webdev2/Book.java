@@ -1,23 +1,30 @@
 package com.erika.webdev2;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 public class Book {
+
     private Long id;
+
+    @NotBlank(message = "Title is required")
+    @Size(min = 2, max = 100, message = "Title must be between 2 and 100 characters")
     private String title;
+
+    @NotBlank(message = "Author is required")
     private String author;
+
+    @NotNull(message = "Price is required")
+    @Min(value = 0, message = "Price must be a positive value")
     private Double price;
-    private Category category;
+
+    private String category;
 
     public Book() {}
 
-    // 3-argument constructor for Week 3 compatibility
-    public Book(Long id, String title, String author) {
-        this.id = id;
-        this.title = title;
-        this.author = author;
-    }
-
-    // 5-argument constructor for Week 4
-    public Book(Long id, String title, String author, Double price, Category category) {
+    public Book(Long id, String title, String author, Double price, String category) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -37,6 +44,6 @@ public class Book {
     public Double getPrice() { return price; }
     public void setPrice(Double price) { this.price = price; }
 
-    public Category getCategory() { return category; }
-    public void setCategory(Category category) { this.category = category; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
 }
