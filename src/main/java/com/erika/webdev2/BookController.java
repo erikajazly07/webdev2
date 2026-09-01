@@ -1,15 +1,13 @@
 package com.erika.webdev2;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/books")
@@ -19,26 +17,20 @@ public class BookController {
     private Long currentId = 1L;
 
     public BookController() {
-        bookList.add(new Book(currentId++, "Clean Code", "Robert C. Martin"));
-        bookList.add(new Book(currentId++, "The Pragmatic Programmer", "Andrew Hunt"));
-        bookList.add(new Book(currentId++, "Clean Architecture", "Robert C. Martin"));
+        Category tech = new Category("Technology");
+        bookList.add(new Book(currentId++, "Clean Code", "Robert C. Martin", 45.0, tech));
+        bookList.add(new Book(currentId++, "The Pragmatic Programmer", "Andrew Hunt", 50.0, tech));
+        bookList.add(new Book(currentId++, "Clean Architecture", "Robert C. Martin", 48.0, tech));
     }
 
-    // Task 1 & Task 2: GET /books (with optional ?author= query parameter)
     @GetMapping
-    @ResponseBody
-    public List<Book> getBooks(@RequestParam(required = false) String author) {
-        if (author != null && !author.isBlank()) {
-            return bookList.stream()
-                    .filter(b -> b.getAuthor().equalsIgnoreCase(author))
-                    .collect(Collectors.toList());
-        }
-        return bookList;
+    public String getBooks(Model model) {
+        model.addAttribute("books", bookList);
+        return "books";
     }
 
-    // Task 3: Model-driven detail view endpoint
-    @GetMapping("/view/{id}")
-    public String getBookDetailView(@PathVariable Long id, Model model) {
+    @GetMapping("/{id}")
+    public String getBookDetail(@PathVariable Long id, Model model) {
         Optional<Book> foundBook = bookList.stream()
                 .filter(b -> b.getId().equals(id))
                 .findFirst();
@@ -47,28 +39,25 @@ public class BookController {
             model.addAttribute("book", foundBook.get());
             return "book-detail";
         }
-        return "error";
+        return "redirect:/books";
     }
 
-    // Task 1 & Task 5: GET /books/{id} returning 200 OK or 404 NOT FOUND
-    @GetMapping("/{id}")
-    @ResponseBody
-    public ResponseEntity<Book> getBookById(@PathVariable Long id) {
-        Optional<Book> foundBook = bookList.stream()
-                .filter(b -> b.getId().equals(id))
-                .findFirst();
-
-        return foundBook
-                .map(book -> ResponseEntity.ok(book))
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    @GetMapping("/new")
+    public String showCreateForm(Model model) {
+        model.addAttribute("book", new Book());
+        return "book-form";
     }
 
-    // Task 4 & Task 5: POST /books (Post/Redirect/Get pattern with HTTP 201 status)
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public String createBook(@ModelAttribute Book newBook) {
-        newBook.setId(currentId++);
-        bookList.add(newBook);
+    public String createBook(@ModelAttribute("book") Book book, BindingResult result) {
+        if (result.hasErrors()) {
+            return "book-form";
+        }
+        if (book.getCategory() == null || book.getCategory().getName() == null || book.getCategory().getName().isBlank()) {
+            book.setCategory(new Category("General"));
+        }
+        book.setId(currentId++);
+        bookList.add(book);
         return "redirect:/books";
     }
 }

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book List</title>
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <h1>Book List</h1>
+
+    <div th:if="${#lists.isEmpty(books)}">
+        <p>No books available in the catalog.</p>
+    </div>
+
+    <ul th:if="${!#lists.isEmpty(books)}">
+        <li th:each="b : ${books}">
+            <a th:href="@{/books/{id}(id=${b.id})}" th:text="${b.title}">Book Title</a> 
+            - $<span th:text="${b.price}">0.00</span>
+        </li>
+    </ul>
+</body>
+</html>

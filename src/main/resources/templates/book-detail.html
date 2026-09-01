@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Details</title>
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <h1>Book Details</h1>
+    <p><strong>Title:</strong> <span th:text="${book.title}">Title</span></p>
+    <p><strong>Author:</strong> <span th:text="${book.author}">Author</span></p>
+    <p><strong>Price:</strong> $<span th:text="${book.price}">0.00</span></p>
+    <p><strong>Category:</strong> <span th:text="${book.category.name}">Category Name</span></p>
+</body>
+</html>
