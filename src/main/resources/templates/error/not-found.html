@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Task Not Found</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 600px; margin: 4rem auto; padding: 0 1rem; text-align: center; color: #1f2937; background: #f9fafb; }
+        .card { background: #fff; padding: 2.5rem 2rem; border-radius: 8px; border: 1px solid #e5e7eb; }
+        h1 { font-size: 3rem; margin: 0; color: #dc2626; }
+        h2 { margin-top: 0.5rem; }
+        p { color: #4b5563; margin-bottom: 1.5rem; }
+        .btn { display: inline-block; padding: 0.6rem 1.2rem; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 500; }
+        .btn:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>404</h1>
+        <h2>Task Not Found</h2>
+        <p th:text="${errorMessage}">The requested task could not be found.</p>
+        <a th:href="@{/tasks}" class="btn">Return to Task List</a>
+    </div>
+</body>
+</html>

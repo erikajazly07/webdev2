@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Details</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; background: #f9fafb; }
+        .card { background: #fff; padding: 1.75rem; border-radius: 8px; border: 1px solid #e5e7eb; }
+        .field { margin-bottom: 1rem; }
+        .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; }
+        .value { font-size: 1.05rem; margin-top: 0.25rem; }
+        .badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; }
+        .badge-done { background: #dcfce7; color: #166534; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .back-link { display: inline-block; margin-top: 1.5rem; color: #2563eb; text-decoration: none; font-weight: 500; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Task Details</h1>
+
+        <div class="field">
+            <div class="label">Task ID</div>
+            <div class="value" th:text="${task.id}">1</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Title</div>
+            <div class="value" th:text="${task.title}">Sample Title</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Description</div>
+            <div class="value" th:text="${#strings.isEmpty(task.description) ? 'No description provided.' : task.description}">Sample Description</div>
+        </div>
+
+        <div class="field">
+            <div class="label">Status</div>
+            <div class="value">
+                <span th:if="${task.completed}" class="badge badge-done">Completed</span>
+                <span th:unless="${task.completed}" class="badge badge-pending">Pending</span>
+            </div>
+        </div>
+
+        <a th:href="@{/tasks}" class="back-link">&larr; Back to Task List</a>
+    </div>
+</body>
+</html>

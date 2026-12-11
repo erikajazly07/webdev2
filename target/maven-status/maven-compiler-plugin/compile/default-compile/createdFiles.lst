@@ -1,1 +1,6 @@
-com\erika\webdev2\Webdev2Application.class
+com\webdev2\tasktracker\model\Task.class
+com\webdev2\tasktracker\repository\TaskRepository.class
+com\webdev2\tasktracker\exception\TaskNotFoundException.class
+com\webdev2\tasktracker\controller\TaskController.class
+com\webdev2\tasktracker\TaskTrackerApplication.class
+com\webdev2\tasktracker\service\TaskService.class
