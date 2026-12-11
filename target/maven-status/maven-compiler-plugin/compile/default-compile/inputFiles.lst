@@ -1,6 +1,8 @@
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\TaskController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\TaskNotFoundException.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Task.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\User.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\repository\TaskRepository.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\runner\EntityLifecycleRunner.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\TaskService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\TaskTrackerApplication.java
