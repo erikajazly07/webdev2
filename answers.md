@@ -1,137 +1,246 @@
-# WEBDEV2 — Week 10 Lab Answers
+# Lab 11 — Answer Template
 
-Name: Erika Jazly
-Student ID: 2510184
-GitHub repo: https://github.com/erikajazly07/webdev2
-Date submitted: 2026-12-12
+**Course:** Web Development 2 &nbsp;|&nbsp; **Week:** 11 &nbsp;|&nbsp; **Lab:** Capstone Milestone 3
+
+> **Instructions:** Fill in each section with links to your code and screenshots/recordings. Do not paste full file contents here — link to the file in your repository instead. Submit your GitHub repository URL to Moodle.
 
 ---
 
-## Task 1 — URL Design & Controller Skeleton
+## Student Information
 
-**URL Design Table (Primary Capstone Resource: `Project` at `/api/projects`):**
+| Field | Value |
+|---|---|
+| Name | Erika Jazly |
+| Student ID | 2510184 |
+| GitHub Repository URL | https://github.com/erikajazly07/webdev2 |
+| Branch (if not `main`) | `week11` |
 
-| Operation | HTTP Method | URL Path | Request Body | Success Status | Error Status(es) |
-|---|---|---|---|---|---|
-| List all projects | `GET` | `/api/projects` | None | `200 OK` (`[]` if empty) | — |
-| Get project by ID | `GET` | `/api/projects/{id}` | None | `200 OK` | `404 Not Found` |
-| Create new project | `POST` | `/api/projects` | `CreateProjectRequest` | `201 Created` + `Location` | `400 Bad Request`, `404 Not Found`, `409 Conflict` |
-| Full update (replace) | `PUT` | `/api/projects/{id}` | `UpdateProjectRequest` | `200 OK` | `400 Bad Request`, `404 Not Found`, `409 Conflict` |
-| Partial update | `PATCH` | `/api/projects/{id}` | `UpdateProjectRequest` | `200 OK` | `404 Not Found`, `409 Conflict` |
-| Delete project | `DELETE` | `/api/projects/{id}` | None | `204 No Content` | `404 Not Found` |
+---
 
-**Controller Skeleton Code:**
-```java
-@RestController
-@RequestMapping("/api/projects")
-public class ProjectController {
-    @GetMapping public List<ProjectDTO> getAllProjects() { ... }
-    @GetMapping("/{id}") public ResponseEntity<ProjectDTO> getProjectById(@PathVariable Long id) { ... }
-    @PostMapping public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) { ... }
-    @PutMapping("/{id}") public ResponseEntity<?> updateProject(@PathVariable Long id, @RequestBody UpdateProjectRequest request) { ... }
-    @PatchMapping("/{id}") public ResponseEntity<?> patchProject(@PathVariable Long id, @RequestBody UpdateProjectRequest request) { ... }
-    @DeleteMapping("/{id}") public ResponseEntity<Void> deleteProject(@PathVariable Long id) { ... }
+## Task 1 — Input Validation on DTOs
+
+**DTO files with annotations** *(link to files in your repo)*:
+
+- `CreateProjectRequest.java`: `src/main/java/com/webdev2/tasktracker/dto/CreateProjectRequest.java` (`@NotBlank`, `@Size(min = 3, max = 100)`, `@NotNull`, `@Min(1)`)
+- `UpdateProjectRequest.java`: `src/main/java/com/webdev2/tasktracker/dto/UpdateProjectRequest.java` (`@Size(min = 3, max = 100)`, `@Min(1)`)
+- `ProjectController.java`: `src/main/java/com/webdev2/tasktracker/controller/ProjectController.java` (`@Valid` applied on `POST`, `PUT`, and `PATCH` `@RequestBody` parameters)
+
+**Evidence of 400 response for missing field:**
+
+> Paste the JSON response body you received when you sent a POST with a missing required field:
+
+```json
+{
+  "status": 400,
+  "message": "Validation failed",
+  "timestamp": "2026-12-12T11:45:10.123456",
+  "errors": [
+    {
+      "field": "projectName",
+      "message": "Project name must not be blank"
+    },
+    {
+      "field": "ownerId",
+      "message": "Owner ID is required"
+    }
+  ]
 }
 ```
 
 ---
 
-## Task 2 — GET Endpoints — List & Get by ID
+## Task 2 — Global Exception Handler
 
-**DTO & Service Mapping (`ProjectDTO` & `toDTO`):**
-```java
-public class ProjectDTO {
-    private Long id;
-    private String projectName;
-    private Long ownerId;
-    private int taskCount;
-    // constructors, getters, setters
-}
+**Files created:**
 
-public ProjectDTO toDTO(Project p) {
-    Long ownerId = (p.getOwner() != null) ? p.getOwner().getId() : null;
-    int taskCount = (p.getTasks() != null) ? p.getTasks().size() : 0;
-    return new ProjectDTO(p.getId(), p.getProjectName(), ownerId, taskCount);
-}
-```
+- `GlobalExceptionHandler.java`: `src/main/java/com/webdev2/tasktracker/exception/GlobalExceptionHandler.java`
+- `ErrorResponse.java`: `src/main/java/com/webdev2/tasktracker/dto/ErrorResponse.java`
+- `ResourceNotFoundException.java`: `src/main/java/com/webdev2/tasktracker/exception/ResourceNotFoundException.java`
 
-**Sample Responses:**
-- `GET /api/projects` -> `200 OK`:
-  ```json
-  [{"id":1,"projectName":"Capstone Task Tracker","ownerId":1,"taskCount":1}]
-  ```
-- `GET /api/projects/1` -> `200 OK`:
-  ```json
-  {"id":1,"projectName":"Capstone Task Tracker","ownerId":1,"taskCount":1}
-  ```
-- `GET /api/projects/999` -> `404 Not Found` (empty body)
+**Evidence — 404 response:**
 
----
+> Paste the response body for a GET request to a non-existent ID:
 
-## Task 3 — POST Endpoint — Create with 201 + Location
-
-**Request DTO & Controller Code:**
-```java
-public class CreateProjectRequest {
-    private String projectName;
-    private Long ownerId;
-}
-
-@PostMapping
-public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) {
-    ProjectDTO created = projectService.create(request);
-    URI location = ServletUriComponentsBuilder
-            .fromCurrentRequest()
-            .path("/{id}")
-            .buildAndExpand(created.getId())
-            .toUri();
-    return ResponseEntity.created(location).body(created);
+```json
+{
+  "status": 404,
+  "message": "Project not found with id: 99999",
+  "timestamp": "2026-12-12T11:45:12.456789",
+  "errors": null
 }
 ```
 
-**Sample Response (`POST /api/projects`):**
-- **Status:** `201 Created`
-- **Header:** `Location: http://localhost:8080/api/projects/2`
-- **Body:**
-  ```json
-  {"id":2,"projectName":"Mobile Companion App","ownerId":1,"taskCount":0}
-  ```
+**Evidence — 400 response with field errors:**
+
+> Paste the response body for a POST with an invalid body, showing the `errors` array:
+
+```json
+{
+  "status": 400,
+  "message": "Validation failed",
+  "timestamp": "2026-12-12T11:45:14.789012",
+  "errors": [
+    {
+      "field": "projectName",
+      "message": "Project name must be between 3 and 100 characters"
+    },
+    {
+      "field": "ownerId",
+      "message": "Owner ID must be at least 1"
+    }
+  ]
+}
+```
 
 ---
 
-## Task 4 — PUT, PATCH & DELETE
+## Task 3 — CORS Configuration
 
-**Request DTO & Endpoints Summary:**
-- `PUT /api/projects/2` with `{"projectName":"Mobile Companion App v2","ownerId":1}` -> `200 OK` (replaces all updatable fields).
-- `PATCH /api/projects/2` with `{"projectName":"Mobile App Final"}` -> `200 OK` (updates only `projectName`, leaving `ownerId: 1` untouched).
-- `DELETE /api/projects/2` (1st call) -> `204 No Content`.
-- `DELETE /api/projects/2` (2nd call) -> `404 Not Found` (idempotent; no unhandled exception).
+**File created:**
 
----
+- `WebConfig.java`: `src/main/java/com/webdev2/tasktracker/config/WebConfig.java`
 
-## Task 5 — Full DTO Layer Audit + Capstone Milestone 3
+**Evidence — CORS headers present:**
 
-**DTO Layer Audit (Classes used in Controller signatures — zero JPA entities exposed):**
-1. `ProjectDTO` (Response DTO)
-2. `CreateProjectRequest` (POST Request DTO)
-3. `UpdateProjectRequest` (PUT/PATCH Request DTO)
+> Paste the curl output or describe the browser Network tab result showing `Access-Control-Allow-Origin`:
 
-**409 Conflict Scenario:**
-- **Request:** `POST /api/projects` with `{"projectName":"Capstone Task Tracker","ownerId":1}` (duplicate `projectName`).
-- **Response:** `409 Conflict` with body `"Project name already exists: Capstone Task Tracker"`.
+```text
+> OPTIONS /api/projects HTTP/1.1
+> Host: localhost:8080
+> Origin: http://localhost:3000
+> Access-Control-Request-Method: POST
 
-**Milestone 3 Smoke-Check Verification:**
-1. `POST /api/projects` -> `201 Created` with `Location` header
-2. `GET /api/projects/{newId}` -> `200 OK`
-3. `PUT /api/projects/{newId}` -> `200 OK`
-4. `PATCH /api/projects/{newId}` -> `200 OK` (partial update verified)
-5. `DELETE /api/projects/{newId}` -> `204 No Content`
-6. `GET /api/projects/{newId}` -> `404 Not Found`
+< HTTP/1.1 200
+< Vary: Origin
+< Vary: Access-Control-Request-Method
+< Vary: Access-Control-Request-Headers
+< Access-Control-Allow-Origin: http://localhost:3000
+< Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+< Access-Control-Allow-Credentials: true
+```
 
 ---
 
-## Self-Check
+## Task 4 — Pagination and Filtering
 
-- [x] All Week 10 work on the `week10` branch (project at branch root, no `week10/` folder)
-- [x] `answers.md` completed at the branch root
-- [x] Repository link pasted into Moodle (no files uploaded)
+**Files updated:**
+
+- Repository method added: `ProjectRepository.findByProjectNameContainingIgnoreCase(String, Pageable)` and `findByOwnerId(Long, Pageable)` in `src/main/java/com/webdev2/tasktracker/repository/ProjectRepository.java`
+- Service method updated: `ProjectService.findAll(int, int, String, String, String, Long)` in `src/main/java/com/webdev2/tasktracker/service/ProjectService.java`
+- Controller method updated: `ProjectController.getAllProjects(...)` returning `Page<ProjectDTO>` in `src/main/java/com/webdev2/tasktracker/controller/ProjectController.java`
+
+**Evidence — paginated response:**
+
+> Paste the JSON response for `GET /api/projects?page=0&size=5&sort=projectName,asc`:
+
+```json
+{
+  "content": [
+    {
+      "id": 1,
+      "projectName": "Capstone Task Tracker",
+      "ownerId": 1,
+      "taskCount": 1
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 5,
+    "sort": {
+      "empty": false,
+      "sorted": true,
+      "unsorted": false
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "last": true,
+  "totalElements": 1,
+  "totalPages": 1,
+  "size": 5,
+  "number": 0,
+  "first": true,
+  "numberOfElements": 1,
+  "empty": false
+}
+```
+
+**Evidence — filtered response:**
+
+> Paste the JSON response for `GET /api/projects?name=Capstone`:
+
+```json
+{
+  "content": [
+    {
+      "id": 1,
+      "projectName": "Capstone Task Tracker",
+      "ownerId": 1,
+      "taskCount": 1
+    }
+  ],
+  "totalElements": 1,
+  "totalPages": 1,
+  "size": 20,
+  "number": 0
+}
+```
+
+**Evidence — max size cap:**
+
+> What response did you get when you requested `?size=999`? What was the actual page size in the metadata?
+
+```text
+Requesting GET /api/projects?size=999 returned 200 OK with `"size": 100` and `"pageable": { "pageSize": 100 }` in the Page metadata because ProjectService enforces MAX_PAGE_SIZE = 100 via Math.min(Math.max(size, 1), 100).
+```
+
+---
+
+## Task 5 — Documentation and Test Collection
+
+**Files committed:**
+
+- `API.md` location in repo: `API.md` (repository root)
+- `api_tests.json` location in repo: `api_tests.json` (repository root)
+
+**Test collection run evidence:**
+
+> Paste a screenshot link or describe the test run result (e.g., "5/5 requests passed"):
+
+```text
+10/10 requests in "Week11 - Erika Jazly API" (api_tests.json) passed all assertions:
+1. POST Create Project -> 201 Created
+2. POST Invalid Body -> 400 Bad Request with populated errors array
+3. GET Paginated List (?page=0&size=5&sort=projectName,asc) -> 200 OK with Page metadata
+4. GET Filtered List (?name=Capstone) -> 200 OK
+5. GET Max Size Cap (?size=999) -> 200 OK with size capped at 100
+6. GET Project by ID -> 200 OK
+7. GET Non-Existent Project (/99999) -> 404 Not Found with ErrorResponse shape
+8. PUT Full Update -> 200 OK
+9. PATCH Partial Update -> 200 OK
+10. DELETE Project -> 204 No Content
+```
+
+**List the requests in your collection:**
+
+| Request name | Method | Path | Expected status |
+|---|---|---|---|
+| 1. POST Create Project | `POST` | `/api/projects` | `201` |
+| 2. POST Invalid Body - Missing Fields | `POST` | `/api/projects` | `400` |
+| 3. GET Paginated List | `GET` | `/api/projects?page=0&size=5&sort=projectName,asc` | `200` |
+| 4. GET Filtered List by Name | `GET` | `/api/projects?name=Capstone` | `200` |
+| 5. GET Max Size Cap Check size=999 | `GET` | `/api/projects?size=999` | `200` |
+| 6. GET Project by ID | `GET` | `/api/projects/{id}` | `200` |
+| 7. GET Non-Existent Project | `GET` | `/api/projects/99999` | `404` |
+| 8. PUT Full Update Project | `PUT` | `/api/projects/{id}` | `200` |
+| 9. PATCH Partial Update Project | `PATCH` | `/api/projects/{id}` | `200` |
+| 10. DELETE Project | `DELETE` | `/api/projects/{id}` | `204` |
+
+---
+
+## Reflection
+
+> In 2–3 sentences: which of the five topics from Week 11 had the biggest impact on your capstone API? What surprised you most when implementing it?
+
+Centralized exception handling with `@RestControllerAdvice` and a uniform `ErrorResponse` DTO had the biggest impact because it eliminated repetitive `try-catch` blocks across controller methods while guaranteeing clients always receive a predictable JSON structure for `400`, `404`, `409`, and `500` errors. What surprised me most was how seamlessly `@Valid` pairs with `MethodArgumentNotValidException` and Spring Data's `Pageable` abstraction, turning complex validation and pagination rules into clean, declarative code.

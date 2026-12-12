@@ -4,14 +4,13 @@ import com.webdev2.tasktracker.dto.CreateProjectRequest;
 import com.webdev2.tasktracker.dto.ProjectDTO;
 import com.webdev2.tasktracker.dto.UpdateProjectRequest;
 import com.webdev2.tasktracker.service.ProjectService;
-import org.springframework.http.HttpStatus;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/projects")
@@ -24,68 +23,54 @@ public class ProjectController {
     }
 
     @GetMapping
-    public List<ProjectDTO> getAllProjects() {
-        return projectService.findAll();
+    public Page<ProjectDTO> getAllProjects(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(defaultValue = "asc") String direction,
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) Long ownerId) {
+        String sortField = sort;
+        String sortDir = direction;
+        if (sort != null && sort.contains(",")) {
+            String[] parts = sort.split(",", 2);
+            sortField = parts[0];
+            if (parts.length > 1 && !parts[1].isBlank()) {
+                sortDir = parts[1];
+            }
+        }
+        return projectService.findAll(page, size, sortField, sortDir, name, ownerId);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ProjectDTO> getProjectById(@PathVariable Long id) {
-        return projectService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(projectService.findById(id));
     }
 
     @PostMapping
-    public ResponseEntity<?> createProject(@RequestBody CreateProjectRequest request) {
-        try {
-            ProjectDTO created = projectService.create(request);
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/{id}")
-                    .buildAndExpand(created.getId())
-                    .toUri();
-            return ResponseEntity.created(location).body(created);
-        } catch (ResponseStatusException ex) {
-            if (ex.getStatusCode() == HttpStatus.CONFLICT) {
-                return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getReason());
-            }
-            throw ex;
-        }
+    public ResponseEntity<ProjectDTO> createProject(@Valid @RequestBody CreateProjectRequest request) {
+        ProjectDTO created = projectService.create(request);
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(created.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(created);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateProject(@PathVariable Long id, @RequestBody UpdateProjectRequest request) {
-        try {
-            return projectService.updateFull(id, request)
-                    .<ResponseEntity<?>>map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (ResponseStatusException ex) {
-            if (ex.getStatusCode() == HttpStatus.CONFLICT) {
-                return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getReason());
-            }
-            throw ex;
-        }
+    public ResponseEntity<ProjectDTO> updateProject(@PathVariable Long id, @Valid @RequestBody UpdateProjectRequest request) {
+        return ResponseEntity.ok(projectService.updateFull(id, request));
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<?> patchProject(@PathVariable Long id, @RequestBody UpdateProjectRequest request) {
-        try {
-            return projectService.updatePartial(id, request)
-                    .<ResponseEntity<?>>map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (ResponseStatusException ex) {
-            if (ex.getStatusCode() == HttpStatus.CONFLICT) {
-                return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getReason());
-            }
-            throw ex;
-        }
+    public ResponseEntity<ProjectDTO> patchProject(@PathVariable Long id, @Valid @RequestBody UpdateProjectRequest request) {
+        return ResponseEntity.ok(projectService.updatePartial(id, request));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProject(@PathVariable Long id) {
-        if (!projectService.deleteById(id)) {
-            return ResponseEntity.notFound().build();
-        }
+        projectService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 }

@@ -1,9 +1,15 @@
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\config\WebConfig.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\PetController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\ProjectController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\TaskController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\dto\CreateProjectRequest.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\dto\ErrorResponse.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\dto\ProjectDTO.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\dto\UpdateProjectRequest.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\BadRequestException.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\ConflictException.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\GlobalExceptionHandler.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\ResourceNotFoundException.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\TaskNotFoundException.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Course.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Department.java
