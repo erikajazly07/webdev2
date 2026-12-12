@@ -12,7 +12,7 @@ public class Project {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String projectName;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -35,6 +35,8 @@ public class Project {
 
     public Long getId() { return id; }
     public String getProjectName() { return projectName; }
+    public void setProjectName(String projectName) { this.projectName = projectName; }
     public User getOwner() { return owner; }
+    public void setOwner(User owner) { this.owner = owner; }
     public List<TaskItem> getTasks() { return tasks; }
 }

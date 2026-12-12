@@ -1,5 +1,9 @@
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\PetController.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\ProjectController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\TaskController.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\dto\CreateProjectRequest.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\dto\ProjectDTO.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\dto\UpdateProjectRequest.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\TaskNotFoundException.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Course.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Department.java
@@ -28,5 +32,6 @@ C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\runner\Enti
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\runner\Lab9Runner.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\EmployeeExperimentService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\PetService.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\ProjectService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\TaskService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\TaskTrackerApplication.java
