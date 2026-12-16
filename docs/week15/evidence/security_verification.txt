@@ -1,0 +1,11 @@
+﻿=== WEBDEV2 WEEK 15 (F3) SECURITY & AUTHORIZATION VERIFICATION ===
+Runtime DB User: tasktracker_app (spring.jpa.hibernate.ddl-auto=validate)
+
+[1] Anonymous GET /api/projects -> HTTP 401 | 
+[2] Invalid password POST /api/auth/login -> HTTP 401 | {"status":401,"message":"Invalid username or password.","error":"Unauthorized"}
+[3] Valid READER login (viewer_student) -> HTTP 200 | {"username":"viewer_student","role":"READER","authenticated":true}
+[4] READER GET /api/projects -> HTTP 200 (Authorized read succeeded)
+[5] READER POST /api/projects (with valid CSRF) -> HTTP 403 | 
+[6] MANAGER POST /api/projects (missing CSRF) -> HTTP 403 | 
+[7] MANAGER POST /api/projects (valid CSRF) -> HTTP 201 (ID=8) -> Cleanup DELETE -> HTTP 204
+[8] POST /api/auth/logout -> HTTP 200 | Subsequent GET /api/projects -> HTTP 401

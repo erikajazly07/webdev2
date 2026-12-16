@@ -7,9 +7,18 @@
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <header>
-        <h1>Task Tracker &mdash; Full Browser CRUD &amp; Atomic Workflow</h1>
-        <p>Vanilla JS Frontend &rarr; Spring Boot <code>@Transactional</code> REST API &rarr; MySQL 8.0 (<code>task_tracker_w13</code>)</p>
+        <header>
+        <h1>Task Tracker &mdash; Authenticated CRUD &amp; Atomic Workflow (Week 15 F3)</h1>
+        <p>Vanilla JS (Session + CSRF) &rarr; Spring Security &amp; <code>@Transactional</code> API &rarr; MySQL Least-Privilege User</p>
+        <section id="auth-bar" class="auth-bar" aria-label="Session authentication">
+            <div id="auth-status-text" class="auth-status">Checking session...</div>
+            <form id="login-form" class="auth-form">
+                <input type="text" id="login-username" placeholder="Username (e.g., erika_dev or viewer_student)" required autocomplete="username" />
+                <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password" />
+                <button type="submit" id="login-btn">Sign In</button>
+            </form>
+            <button type="button" id="logout-btn" class="secondary hidden">Sign Out</button>
+        </section>
     </header>
 
     <main>

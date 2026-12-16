@@ -34,7 +34,7 @@ async function request(path, options = {}) {
 
         if (typeof body === "object" && body !== null && Array.isArray(body.fieldErrors) && body.fieldErrors.length > 0) {
             const details = body.fieldErrors.map(f => `${f.field}: ${f.message}`).join("; ");
-            message = `${message} — ${details}`;
+            message = `${message} â€” ${details}`;
         }
 
         const error = new Error(message);

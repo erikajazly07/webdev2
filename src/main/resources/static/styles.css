@@ -51,3 +51,41 @@ button.sm { padding: 0.28rem 0.55rem; font-size: 0.8rem; }
 .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); }
 .checkbox-row { display: flex; align-items: center; gap: 0.45rem; font-size: 0.84rem; color: #334155; }
 .checkbox-row input[type="checkbox"] { width: auto; }
+/* Week 15 F3: Authentication & Session Bar */
+.auth-bar {
+    margin-top: 0.85rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.auth-status {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.auth-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.auth-form input {
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.9rem;
+}
+.hidden {
+    display: none !important;
+}
+body.role-reader #project-form button[type="submit"],
+body.role-reader #task-form button[type="submit"],
+body.role-reader #transfer-form button[type="submit"],
+body.role-reader .btn-delete,
+body.role-reader .btn-edit {
+    opacity: 0.55;
+}

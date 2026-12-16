@@ -47,6 +47,9 @@ C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\repository\
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\runner\DataSeeder.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\runner\EntityLifecycleRunner.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\runner\Lab9Runner.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\security\AppUserDetailsService.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\security\AuthController.java
+C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\security\SecurityConfig.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\EmployeeExperimentService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\PetService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\ProjectService.java

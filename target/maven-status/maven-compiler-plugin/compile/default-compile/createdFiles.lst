@@ -4,6 +4,7 @@ com\webdev2\tasktracker\repository\CourseRepository.class
 com\webdev2\tasktracker\repository\TaskTransferRepository.class
 com\webdev2\tasktracker\dto\UpdateProjectRequest.class
 com\webdev2\tasktracker\dto\UpdateTaskRequest.class
+com\webdev2\tasktracker\security\SecurityConfig.class
 com\webdev2\tasktracker\exception\ResourceNotFoundException.class
 com\webdev2\tasktracker\service\TaskItemRestService.class
 com\webdev2\tasktracker\dto\ErrorResponse.class
@@ -31,7 +32,9 @@ com\webdev2\tasktracker\model\Course.class
 com\webdev2\tasktracker\repository\DepartmentRepository.class
 com\webdev2\tasktracker\repository\TaskItemRepository.class
 com\webdev2\tasktracker\controller\ProjectController.class
+com\webdev2\tasktracker\security\AppUserDetailsService.class
 com\webdev2\tasktracker\controller\UserRestController.class
+com\webdev2\tasktracker\security\AuthController.class
 com\webdev2\tasktracker\dto\ErrorResponse$FieldError.class
 com\webdev2\tasktracker\controller\TaskController.class
 com\webdev2\tasktracker\model\Department.class
