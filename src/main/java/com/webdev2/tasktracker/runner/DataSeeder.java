@@ -1,26 +1,14 @@
 package com.webdev2.tasktracker.runner;
-
-import com.webdev2.tasktracker.model.Pet;
-import com.webdev2.tasktracker.repository.PetRepository;
+import com.webdev2.tasktracker.repository.ProjectRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 @Component
 public class DataSeeder implements CommandLineRunner {
-
-    private final PetRepository petRepository;
-
-    public DataSeeder(PetRepository petRepository) {
-        this.petRepository = petRepository;
-    }
-
+    private final ProjectRepository projectRepository;
+    public DataSeeder(ProjectRepository projectRepository) { this.projectRepository = projectRepository; }
     @Override
     public void run(String... args) {
-        if (petRepository.count() == 0) {
-            petRepository.save(new Pet("MC-1001", "Bantay", "Dog", "Aspin"));
-            petRepository.save(new Pet("MC-1002", "Muning", "Cat", "Puspin"));
-            petRepository.save(new Pet("MC-1003", "Max", "Dog", "Golden Retriever"));
-        }
-        System.out.println("Smoke test findAll() count: " + petRepository.findAll().size());
+        System.out.println("Connected to MySQL task_tracker_w13. Seeded projects count: " + projectRepository.count());
     }
 }

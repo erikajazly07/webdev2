@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Tracker &mdash; Connected Foundation (Week 13 F1)</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>Task Tracker &mdash; Connected Read Interface</h1>
+        <p>Vanilla HTML/CSS/JS Frontend &rarr; Spring Boot REST API &rarr; MySQL (<code>task_tracker_w13</code>)</p>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Projects Directory</h2>
+            <form id="filter-form" class="controls">
+                <input type="text" id="search-input" placeholder="Filter by project name..." />
+                <button type="submit">Search</button>
+                <button type="button" id="reset-btn" class="secondary">Reset</button>
+            </form>
+            <div id="list-status" class="status-banner">Initializing...</div>
+            <ul id="projects-list" class="item-list"></ul>
+            <div class="pagination">
+                <span id="page-info">Page 1 of 1</span>
+                <div>
+                    <button type="button" id="prev-page-btn" class="secondary">Previous</button>
+                    <button type="button" id="next-page-btn" class="secondary">Next</button>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <h2>Project &amp; Related Tasks Detail</h2>
+            <form id="lookup-form" class="controls">
+                <input type="number" id="lookup-id-input" min="1" placeholder="Load project by ID (e.g., 1 or 999)" />
+                <button type="submit">Load ID</button>
+            </form>
+            <div id="detail-status" class="status-banner">Select a project from the list or enter an ID.</div>
+            <div id="project-detail-box"></div>
+            <h3>Related Tasks</h3>
+            <div id="tasks-status" class="status-banner">No project selected.</div>
+            <ul id="tasks-list" class="item-list"></ul>
+        </section>
+    </main>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
