@@ -65,13 +65,14 @@ public class ProjectService {
 
     @Transactional
     public ProjectDTO create(CreateProjectRequest request) {
-        if (projectRepository.existsByProjectNameIgnoreCase(request.getProjectName())) {
-            throw new ConflictException("Project name already exists: " + request.getProjectName());
+        String trimmedName = request.getProjectName().trim();
+        if (projectRepository.existsByProjectNameIgnoreCase(trimmedName)) {
+            throw new ConflictException("Project name already exists: " + trimmedName);
         }
         User owner = userRepository.findById(request.getOwnerId())
                 .orElseThrow(() -> new ResourceNotFoundException("Owner not found with id: " + request.getOwnerId()));
 
-        Project project = new Project(request.getProjectName(), owner);
+        Project project = new Project(trimmedName, owner);
         Project saved = projectRepository.save(project);
         return toDTO(saved);
     }
@@ -84,14 +85,15 @@ public class ProjectService {
         if (request.getProjectName() == null || request.getProjectName().isBlank() || request.getOwnerId() == null) {
             throw new BadRequestException("Full update (PUT) requires both projectName and ownerId");
         }
-        if (!existing.getProjectName().equalsIgnoreCase(request.getProjectName())
-                && projectRepository.existsByProjectNameIgnoreCase(request.getProjectName())) {
-            throw new ConflictException("Project name already exists: " + request.getProjectName());
+        String trimmedName = request.getProjectName().trim();
+        if (!existing.getProjectName().equalsIgnoreCase(trimmedName)
+                && projectRepository.existsByProjectNameIgnoreCase(trimmedName)) {
+            throw new ConflictException("Project name already exists: " + trimmedName);
         }
         User owner = userRepository.findById(request.getOwnerId())
                 .orElseThrow(() -> new ResourceNotFoundException("Owner not found with id: " + request.getOwnerId()));
 
-        existing.setProjectName(request.getProjectName());
+        existing.setProjectName(trimmedName);
         existing.setOwner(owner);
         return toDTO(projectRepository.save(existing));
     }
@@ -102,11 +104,12 @@ public class ProjectService {
                 .orElseThrow(() -> new ResourceNotFoundException("Project not found with id: " + id));
 
         if (request.getProjectName() != null && !request.getProjectName().isBlank()) {
-            if (!existing.getProjectName().equalsIgnoreCase(request.getProjectName())
-                    && projectRepository.existsByProjectNameIgnoreCase(request.getProjectName())) {
-                throw new ConflictException("Project name already exists: " + request.getProjectName());
+            String trimmedName = request.getProjectName().trim();
+            if (!existing.getProjectName().equalsIgnoreCase(trimmedName)
+                    && projectRepository.existsByProjectNameIgnoreCase(trimmedName)) {
+                throw new ConflictException("Project name already exists: " + trimmedName);
             }
-            existing.setProjectName(request.getProjectName());
+            existing.setProjectName(trimmedName);
         }
         if (request.getOwnerId() != null) {
             User owner = userRepository.findById(request.getOwnerId())
@@ -118,9 +121,15 @@ public class ProjectService {
 
     @Transactional
     public void deleteById(Long id) {
-        if (!projectRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Project not found with id: " + id);
+        Project existing = projectRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Project not found with id: " + id));
+        int assignedTasks = (existing.getTasks() != null) ? existing.getTasks().size() : 0;
+        if (assignedTasks > 0) {
+            throw new ConflictException(
+                    "Project #" + id + " (" + existing.getProjectName() + ") is in use by "
+                            + assignedTasks + " task(s). Reassign or delete its tasks first."
+            );
         }
-        projectRepository.deleteById(id);
+        projectRepository.delete(existing);
     }
 }

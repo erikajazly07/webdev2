@@ -12,9 +12,10 @@ public class TaskItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 150)
     private String title;
 
+    @Column(nullable = false, length = 20)
     private String status;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -37,7 +38,9 @@ public class TaskItem {
 
     public Long getId() { return id; }
     public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
     public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
     public Project getProject() { return project; }
     public void setProject(Project project) { this.project = project; }
     public Set<Tag> getTags() { return tags; }

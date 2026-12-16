@@ -1,0 +1,19 @@
+﻿=== WEBDEV2 WEEK 14 END-TO-END API & TRANSACTION VERIFICATION ===
+[1] POST /api/projects -> 201 Created (ID: 5)
+[2] POST /api/tasks -> 201 Created (ID: 101)
+[3] DELETE /api/projects/5 (in use) -> HTTP 409
+[4] POST /api/tasks/101/transfer (COMMIT) -> HTTP 200
+[5] POST /api/tasks/101/transfer (ROLLBACK) -> HTTP 500
+
+[6] MySQL State after Commit + Rollback:
++-----+-----------------+-------------+------------+
+| id  | title           | status      | project_id |
++-----+-----------------+-------------+------------+
+| 101 | E2E Atomic Task | IN_PROGRESS |          2 |
++-----+-----------------+-------------+------------+
++----+---------+-----------------+---------------+------------+
+| id | task_id | from_project_id | to_project_id | note       |
++----+---------+-----------------+---------------+------------+
+|  2 |     101 |               5 |             2 | E2E commit |
++----+---------+-----------------+---------------+------------+
+[7] Cleanup DELETE task & empty project -> 204 No Content

@@ -3,45 +3,154 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Task Tracker &mdash; Connected Foundation (Week 13 F1)</title>
+    <title>Task Tracker &mdash; Full CRUD &amp; Atomic Workflow (Week 14 F2)</title>
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
     <header>
-        <h1>Task Tracker &mdash; Connected Read Interface</h1>
-        <p>Vanilla HTML/CSS/JS Frontend &rarr; Spring Boot REST API &rarr; MySQL (<code>task_tracker_w13</code>)</p>
+        <h1>Task Tracker &mdash; Full Browser CRUD &amp; Atomic Workflow</h1>
+        <p>Vanilla JS Frontend &rarr; Spring Boot <code>@Transactional</code> REST API &rarr; MySQL 8.0 (<code>task_tracker_w13</code>)</p>
     </header>
+
     <main>
-        <section class="card">
-            <h2>Projects Directory</h2>
-            <form id="filter-form" class="controls">
-                <input type="text" id="search-input" placeholder="Filter by project name..." />
-                <button type="submit">Search</button>
-                <button type="button" id="reset-btn" class="secondary">Reset</button>
-            </form>
-            <div id="list-status" class="status-banner">Initializing...</div>
-            <ul id="projects-list" class="item-list"></ul>
-            <div class="pagination">
-                <span id="page-info">Page 1 of 1</span>
-                <div>
-                    <button type="button" id="prev-page-btn" class="secondary">Previous</button>
-                    <button type="button" id="next-page-btn" class="secondary">Next</button>
+        <!-- LEFT COLUMN: PROJECTS CRUD -->
+        <div>
+            <section class="card">
+                <h2>1. Projects Management (Principal Resource A)</h2>
+                <form id="filter-form" class="controls">
+                    <input type="text" id="search-input" aria-label="Filter projects by name" placeholder="Filter by project name..." />
+                    <button type="submit">Search</button>
+                    <button type="button" id="reset-btn" class="secondary">Reset</button>
+                </form>
+
+                <div id="list-status" class="status-banner">Initializing...</div>
+                <ul id="projects-list" class="item-list"></ul>
+
+                <div class="pagination">
+                    <span id="page-info">Page 1 of 1</span>
+                    <div class="btn-group">
+                        <button type="button" id="prev-page-btn" class="secondary">Previous</button>
+                        <button type="button" id="next-page-btn" class="secondary">Next</button>
+                    </div>
                 </div>
-            </div>
-        </section>
-        <section class="card">
-            <h2>Project &amp; Related Tasks Detail</h2>
-            <form id="lookup-form" class="controls">
-                <input type="number" id="lookup-id-input" min="1" placeholder="Load project by ID (e.g., 1 or 999)" />
-                <button type="submit">Load ID</button>
-            </form>
-            <div id="detail-status" class="status-banner">Select a project from the list or enter an ID.</div>
-            <div id="project-detail-box"></div>
-            <h3>Related Tasks</h3>
-            <div id="tasks-status" class="status-banner">No project selected.</div>
-            <ul id="tasks-list" class="item-list"></ul>
-        </section>
+            </section>
+
+            <section class="card">
+                <h2 id="project-form-heading">Create New Project</h2>
+                <div id="project-form-status" class="status-banner">Fill in the fields below to create or edit a project.</div>
+                <form id="project-form" novalidate>
+                    <input type="hidden" id="project-edit-id" />
+                    <div class="form-grid">
+                        <div class="field-group">
+                            <label for="project-name-input">Project Name *</label>
+                            <input type="text" id="project-name-input" required minlength="3" maxlength="100" placeholder="e.g., Mobile Attendance App" />
+                        </div>
+                        <div class="field-group">
+                            <label for="project-owner-select">Project Owner (from /api/users) *</label>
+                            <select id="project-owner-select" required>
+                                <option value="">Loading users...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" id="project-submit-btn">Save Project</button>
+                        <button type="button" id="project-cancel-btn" class="secondary">Clear / Cancel</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- RIGHT COLUMN: PROJECT DETAIL, TASKS CRUD & ATOMIC WORKFLOW -->
+        <div>
+            <section class="card">
+                <h2>2. Project Detail &amp; Tasks Management (Resource B)</h2>
+                <form id="lookup-form" class="controls">
+                    <input type="number" id="lookup-id-input" aria-label="Load project by ID" min="1" placeholder="Inspect project by ID (e.g., 1 or 999)" />
+                    <button type="submit">Load ID</button>
+                </form>
+                <div id="detail-status" class="status-banner">Select a project from the list or enter an ID.</div>
+                <div id="project-detail-box"></div>
+
+                <h3 id="task-form-heading">Create New Task</h3>
+                <div id="task-form-status" class="status-banner">Add a task to any project or click Edit on an existing task.</div>
+                <form id="task-form" novalidate>
+                    <input type="hidden" id="task-edit-id" />
+                    <div class="form-grid">
+                        <div class="field-group">
+                            <label for="task-title-input">Task Title *</label>
+                            <input type="text" id="task-title-input" required minlength="2" maxlength="150" placeholder="e.g., Write transaction rollback tests" />
+                        </div>
+                        <div class="field-group">
+                            <label for="task-status-select">Status *</label>
+                            <select id="task-status-select" required>
+                                <option value="TODO">TODO</option>
+                                <option value="IN_PROGRESS">IN_PROGRESS</option>
+                                <option value="DONE">DONE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid single">
+                        <div class="field-group">
+                            <label for="task-project-select">Assigned Project (from /api/projects) *</label>
+                            <select id="task-project-select" required>
+                                <option value="">Loading projects...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" id="task-submit-btn">Save Task</button>
+                        <button type="button" id="task-cancel-btn" class="secondary">Clear / Cancel</button>
+                    </div>
+                </form>
+
+                <h3>Tasks in Selected Project</h3>
+                <div id="tasks-status" class="status-banner">No project selected.</div>
+                <ul id="tasks-list" class="item-list"></ul>
+            </section>
+
+            <section class="card">
+                <h2>3. Atomic Business Workflow: Task Transfer</h2>
+                <p class="item-meta" style="margin-top:0;">
+                    Single transactional endpoint (<code>POST /api/tasks/{id}/transfer</code>): locks source &amp; target projects, updates <code>tasks</code>, and inserts an audit log in <code>task_transfers</code> atomically.
+                </p>
+                <div id="transfer-status" class="status-banner">Choose a task and target project to execute an atomic transfer.</div>
+                <form id="transfer-form" novalidate>
+                    <div class="form-grid">
+                        <div class="field-group">
+                            <label for="transfer-task-select">Task to Transfer *</label>
+                            <select id="transfer-task-select" required>
+                                <option value="">Loading tasks...</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="transfer-target-select">Target Project *</label>
+                            <select id="transfer-target-select" required>
+                                <option value="">Loading projects...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid single">
+                        <div class="field-group">
+                            <label for="transfer-note-input">Transfer Reason / Audit Note</label>
+                            <input type="text" id="transfer-note-input" maxlength="255" placeholder="e.g., Rebalancing sprint capacity" />
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="transfer-inprogress-chk" checked />
+                            Set status to <code>IN_PROGRESS</code> on transfer
+                        </label>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="transfer-fail-chk" />
+                            Simulate post-write failure (test full rollback)
+                        </label>
+                    </div>
+                    <button type="submit" id="transfer-submit-btn">Execute Atomic Transfer</button>
+                </form>
+            </section>
+        </div>
     </main>
+
     <script src="config.js"></script>
     <script src="app.js"></script>
 </body>
