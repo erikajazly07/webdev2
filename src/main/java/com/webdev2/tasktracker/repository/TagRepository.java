@@ -1,1 +1,0 @@
-package com.webdev2.tasktracker.repository; import com.webdev2.tasktracker.model.Tag; import org.springframework.data.jpa.repository.JpaRepository; public interface TagRepository extends JpaRepository<Tag, Long> {}

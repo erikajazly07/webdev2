@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "WEBDEV2 Midterm - Product Catalog & Category Management API",
+    "description": "Postman collection covering CRUD happy paths, pagination/filtering, and error paths (400, 404, 409).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "1. Create Category (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Laptops, monitors, and computer accessories\"\n}"
+        },
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "2. Create Duplicate Category (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Duplicate category name test\"\n}"
+        },
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "3. List All Categories (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "4. Create Product Linked to Category (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"sku\": \"PROD-101\",\n  \"price\": 2499.00,\n  \"stockQuantity\": 15,\n  \"status\": \"ACTIVE\",\n  \"categoryId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "5. Create Invalid Product Payload (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A\",\n  \"sku\": \"bad_sku!\",\n  \"price\": 0,\n  \"stockQuantity\": -5,\n  \"categoryId\": null\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "6. Create Duplicate SKU Product (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Wireless Mouse\",\n  \"sku\": \"PROD-101\",\n  \"price\": 899.00,\n  \"stockQuantity\": 25,\n  \"categoryId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "7. Get Paginated & Sorted Products (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products?page=0&size=2&sort=name,asc"
+      }
+    },
+    {
+      "name": "8. Get Products Filtered by Category (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products?categoryId=1&page=0&size=5"
+      }
+    },
+    {
+      "name": "9. Get Nonexistent Product (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/9999"
+      }
+    },
+    {
+      "name": "10. Update Product (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mechanical Keyboard Pro\",\n  \"sku\": \"PROD-101\",\n  \"price\": 2799.00,\n  \"stockQuantity\": 12,\n  \"status\": \"ACTIVE\",\n  \"categoryId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/products/1"
+      }
+    },
+    {
+      "name": "11. Delete Product (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/products/1"
+      }
+    }
+  ]
+}
