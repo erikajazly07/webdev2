@@ -1,0 +1,62 @@
+name: WEBDEV2 + INFOMAN1 CI Verification (F4)
+
+on:
+  push:
+    branches: [ main, week15, week16, week17 ]
+  pull_request:
+    branches: [ main, week16, week17 ]
+
+jobs:
+  integration-test:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root_ci_password
+          MYSQL_DATABASE: task_tracker_w13
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot_ci_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout webdev2 repository
+        uses: actions/checkout@v4
+
+      - name: Checkout infoman1 SQL schema & migrations
+        uses: actions/checkout@v4
+        with:
+          repository: erikajazly07/infoman1
+          path: infoman1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Apply MySQL schema, seed, views, migrations, and least-privilege user
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_ci_password < infoman1/week13/schema.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_ci_password < infoman1/week13/seed.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_ci_password < infoman1/week13/views.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_ci_password < infoman1/week14/migration_w14.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_ci_password < infoman1/week15/migration_w15.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_ci_password -e "
+            CREATE USER IF NOT EXISTS 'tasktracker_app'@'%' IDENTIFIED BY 'CiAppUser#2026';
+            GRANT SELECT, INSERT, UPDATE, DELETE ON task_tracker_w13.* TO 'tasktracker_app'@'%';
+            FLUSH PRIVILEGES;
+          "
+
+      - name: Run Spring Boot Security, RBAC, CSRF & Transactional Integration Tests
+        env:
+          DB_URL: jdbc:mysql://127.0.0.1:3306/task_tracker_w13?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+          DB_USERNAME: tasktracker_app
+          DB_PASSWORD: CiAppUser#2026
+        run: chmod +x mvnw && ./mvnw test
