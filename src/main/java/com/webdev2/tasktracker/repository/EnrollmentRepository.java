@@ -1,1 +1,0 @@
-package com.webdev2.tasktracker.repository; import com.webdev2.tasktracker.model.Enrollment; import org.springframework.data.jpa.repository.JpaRepository; public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {}

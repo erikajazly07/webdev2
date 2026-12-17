@@ -1,1 +1,0 @@
-package com.webdev2.tasktracker.repository; import com.webdev2.tasktracker.model.Course; import org.springframework.data.jpa.repository.JpaRepository; public interface CourseRepository extends JpaRepository<Course, Long> {}
