@@ -8,9 +8,7 @@ com\webdev2\tasktracker\exception\ResourceNotFoundException.class
 com\webdev2\tasktracker\service\TaskItemRestService.class
 com\webdev2\tasktracker\dto\ErrorResponse.class
 com\webdev2\tasktracker\model\TaskItem.class
-com\webdev2\tasktracker\controller\PetController.class
 com\webdev2\tasktracker\controller\TaskItemRestController.class
-com\webdev2\tasktracker\model\Pet.class
 com\webdev2\tasktracker\dto\UserOptionDTO.class
 com\webdev2\tasktracker\repository\TagRepository.class
 com\webdev2\tasktracker\repository\UserRepository.class
@@ -34,11 +32,9 @@ com\webdev2\tasktracker\controller\TaskController.class
 com\webdev2\tasktracker\service\TaskService.class
 com\webdev2\tasktracker\exception\BadRequestException.class
 com\webdev2\tasktracker\model\Project.class
-com\webdev2\tasktracker\repository\PetRepository.class
 com\webdev2\tasktracker\runner\EntityLifecycleRunner.class
 com\webdev2\tasktracker\service\ProjectService.class
 com\webdev2\tasktracker\repository\TaskRepository.class
-com\webdev2\tasktracker\service\PetService.class
 com\webdev2\tasktracker\repository\ProjectRepository.class
 com\webdev2\tasktracker\runner\Lab9Runner.class
 com\webdev2\tasktracker\model\UserProfile.class

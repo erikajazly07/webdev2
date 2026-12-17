@@ -1,5 +1,4 @@
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\config\WebConfig.java
-C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\PetController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\ProjectController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\TaskController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\controller\TaskItemRestController.java
@@ -19,7 +18,6 @@ C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\C
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\GlobalExceptionHandler.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\ResourceNotFoundException.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\exception\TaskNotFoundException.java
-C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Pet.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Project.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Tag.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\Task.java
@@ -27,7 +25,6 @@ C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\TaskI
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\TaskTransfer.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\User.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\model\UserProfile.java
-C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\repository\PetRepository.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\repository\ProjectRepository.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\repository\TagRepository.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\repository\TaskItemRepository.java
@@ -40,7 +37,6 @@ C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\runner\Lab9
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\security\AppUserDetailsService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\security\AuthController.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\security\SecurityConfig.java
-C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\PetService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\ProjectService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\TaskItemRestService.java
 C:\Users\erika\Desktop\webdev2\src\main\java\com\webdev2\tasktracker\service\TaskService.java
