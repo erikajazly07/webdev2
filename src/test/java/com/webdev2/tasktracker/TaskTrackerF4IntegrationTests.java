@@ -188,4 +188,15 @@ class TaskTrackerF4IntegrationTests {
                         .header("X-CSRF-TOKEN", csrf))
                 .andExpect(status().isNoContent());
     }
+
+    @Test
+    @Order(6)
+    void securityHeadersArePresentOnResponses() throws Exception {
+        mockMvc.perform(get("/api/auth/csrf"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("X-Frame-Options", "DENY"))
+                .andExpect(header().exists("Content-Security-Policy"))
+                .andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"));
+    }
 }

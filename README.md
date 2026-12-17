@@ -1,26 +1,16 @@
-# WEBDEV2 — Prelim Lab Exam: Task Tracker
+# WEBDEV2 Capstone - Full-Stack Task Tracker (week17)
 
-A Spring Boot MVC web application built with Maven, Thymeleaf, and Bean Validation using an in-memory repository.
+Spring Boot 3.3.5 + MySQL 8.0 Task Tracker with RBAC (MANAGER/READER), BCrypt auth, CSRF token rotation, atomic @Transactional transfers, HTTP security headers (CSP, X-Frame-Options, nosniff, Referrer-Policy), and VIA_DTO pagination.
 
-## Prerequisites
-- **JDK 17+** installed and configured on `PATH`
-- **Maven Wrapper** (`mvnw` / `mvnw.cmd` and `.mvn/` in `C:\Users\erika\Desktop\webdev2`)
+## Companion Database Repository (INFOMAN1)
+- https://github.com/erikajazly07/infoman1 (week13/ through week17/)
 
-## How to Run
-From `C:\Users\erika\Desktop\webdev2` (on the `prelim` branch):
-```powershell
-.\mvnw.cmd spring-boot:run
-```
+## Setup
+1. Replay infoman1 SQL files: week13/schema.sql, seed.sql, views.sql, week14/migration_w14.sql, week15/migration_w15.sql, week15/access_control.sql.
+2. Set env vars (see .env.example): DB_URL, DB_USERNAME=tasktracker_app, DB_PASSWORD=<local_password>.
+3. Run tests: .\mvnw.cmd test
+4. Start app: .\mvnw.cmd spring-boot:run (http://localhost:8080)
 
-Once running, open your browser to:
-- `http://localhost:8080/tasks` — View all tasks
-- `http://localhost:8080/tasks/new` — Create a new task
-- `http://localhost:8080/tasks/1` — View task details
-- `http://localhost:8080/tasks/999` — Trigger custom 404 Not Found page
-
-## Git Submission (`erikajazly07/webdev2` — `prelim` branch)
-```powershell
-git add .
-git commit -m "Complete WEBDEV2 Prelim Lab Exam - Task Tracker"
-git push -u origin prelim
-```
+## Evaluation Accounts
+- MANAGER: erika_dev / TaskPass#2026
+- READER: viewer_student / TaskPass#2026
